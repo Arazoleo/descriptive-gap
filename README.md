@@ -18,6 +18,7 @@ Prompts, code, dated plans, and all 835,603 responses of the six studies in the 
     python3 sensib6.py         # the same, Study 6
     cd ../code
     python3 earlier_study_table.py                          # Table S8
+    python3 annotation.py                                   # agreement in Section 4.8
     python3 analisa_transplante.py ../results/transplante   # Study 4, planned tests
 
 These scripts need only Python 3.9 or later. `analisa_especificacao.py`, `analisa_robustez.py`, and the figures also need numpy, pandas, scipy, statsmodels, and matplotlib. The mixed models use R with lme4.
@@ -39,6 +40,7 @@ The field `aviso` in the `qa_*` files follows the planned rule, which also count
 | `equilibra` | Study 4, balanced repetition |
 | `reabre` | Study 5 (`cot_*`) and Study 6 (`qa_*`) |
 | `earlier_study` | Earlier study with nine models (Section 6) |
+| `annotation` | labels of two annotators on 120 responses (Section 4.8), without names, and their instructions |
 | `figures` | figures of the article |
 | `origem`, `instr` | message under which the trace was written, message in force afterwards |
 | `aviso`, `notou` | warning, trace contains both readings |
@@ -46,3 +48,7 @@ The field `aviso` in the `qa_*` files follows the planned rule, which also count
 | `frase` | sentence used to reopen the trace (d1, d2, c1, c2) |
 
 Questions and annotations in Study 6 come from AmbigQA (Min et al., 2020) and remain under the terms of that dataset.
+
+## License
+
+Code under the MIT License (`LICENSE`). Data under CC BY 4.0, except the material from AmbigQA (`LICENSE-DATA.md`).
