@@ -1,0 +1,122 @@
+estudo	arquivo	respostas	prompts_unicos	repeticoes(celulas)	vazias	cortadas_no_limite
+1 amostrado	espec_gemma4-12b	7200	4140	{1: 7200}	2	562
+1 amostrado	espec_gemma4-31b	7200	4140	{1: 7200}	0	234
+1 amostrado	espec_gemma4-e2b	7200	4140	{1: 7200}	25	60
+1 amostrado	espec_gemma4-e4b	7200	4140	{1: 7200}	1	0
+1 amostrado	espec_gpt-oss-120b	7200	4140	{1: 7200}	442	423
+1 amostrado	espec_qwen3-0.6b	7200	4140	{1: 7200}	0	102
+1 amostrado	espec_qwen3-1.7b	7200	4140	{1: 7200}	0	216
+1 amostrado	espec_qwen3-14b	7200	4140	{1: 7200}	0	795
+1 amostrado	espec_qwen3-32b-think	7200	4140	{1: 7200}	1038	1230
+1 amostrado	espec_qwen3-32b	7200	4140	{1: 7200}	0	350
+1 amostrado	espec_qwen3-4b	7200	4140	{1: 7200}	0	1142
+1 amostrado	espec_qwen3-8b	7200	4140	{1: 7200}	0	1146
+1 guloso	espec_gemma4-31b	7200	4140	{1: 7200}	0	295
+1 guloso	espec_qwen3-0.6b	7200	4140	{1: 7200}	0	220
+1 guloso	espec_qwen3-1.7b	7200	4140	{1: 7200}	0	226
+1 guloso	espec_qwen3-14b	7200	4140	{1: 7200}	0	968
+1 guloso	espec_qwen3-32b	7200	4140	{1: 7200}	0	796
+1 guloso	espec_qwen3-4b	7200	4140	{1: 7200}	0	1342
+1 guloso	espec_qwen3-8b	7200	4140	{1: 7200}	0	1278
+2	robustez_gemma4-12b-force	10560	4560	{1: 10560}	981	983
+2	robustez_gemma4-12b-think	10560	4560	{1: 10560}	983	984
+2	robustez_gemma4-12b	10560	4560	{1: 10560}	0	263
+2	robustez_gemma4-31b-force	10560	4560	{1: 10560}	99	99
+2	robustez_gemma4-31b-think	10560	4560	{1: 10560}	115	116
+2	robustez_gemma4-31b	10560	4560	{1: 10560}	0	118
+2	robustez_gemma4-e2b-force	10560	4560	{1: 10560}	3	2
+2	robustez_gemma4-e2b-think	10560	4560	{1: 10560}	15	5
+2	robustez_gemma4-e2b	10560	4560	{1: 10560}	8	26
+2	robustez_gemma4-e4b-force	10560	4560	{1: 10560}	5	0
+2	robustez_gemma4-e4b-think	10560	4560	{1: 10560}	3	0
+2	robustez_gemma4-e4b	10560	4560	{1: 10560}	4	0
+2	robustez_gpt-oss-120b	10560	4560	{1: 10560}	4	4
+2	robustez_qwen3-0.6b-think	10560	4560	{1: 10560}	205	218
+2	robustez_qwen3-0.6b	10560	4560	{1: 10560}	0	19
+2	robustez_qwen3-1.7b-think	10560	4560	{1: 10560}	136	263
+2	robustez_qwen3-1.7b	10560	4560	{1: 10560}	0	61
+2	robustez_qwen3-14b-think	10560	4560	{1: 10560}	94	161
+2	robustez_qwen3-14b	10560	4560	{1: 10560}	0	355
+2	robustez_qwen3-32b-think	10560	4560	{1: 10560}	81	152
+2	robustez_qwen3-32b	10560	4560	{1: 10560}	0	124
+2	robustez_qwen3-4b-think	10560	4560	{1: 10560}	183	198
+2	robustez_qwen3-4b	10560	4560	{1: 10560}	0	590
+2	robustez_qwen3-8b-think	10560	4560	{1: 10560}	231	288
+2	robustez_qwen3-8b	10560	4560	{1: 10560}	0	539
+3	robustez_gemma4-12b-force	1440	1440	{1: 1440}	3	3
+3	robustez_gemma4-12b	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-31b-force	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-31b	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-e2b-force	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-e2b	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-e4b-force	1440	1440	{1: 1440}	0	0
+3	robustez_gemma4-e4b	1440	1440	{1: 1440}	0	0
+3	robustez_gpt-oss-120b	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-0.6b-think	1440	1440	{1: 1440}	1	1
+3	robustez_qwen3-0.6b	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-1.7b-think	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-1.7b	1440	1440	{1: 1440}	0	1
+3	robustez_qwen3-14b-think	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-14b	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-32b-think	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-32b	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-4b-think	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-4b	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-8b-think	1440	1440	{1: 1440}	0	0
+3	robustez_qwen3-8b	1440	1440	{1: 1440}	0	0
+4 fim	transplante_gemma4-12b-force	17180	1440	{1: 17180}	0	0
+4 fim	transplante_gemma4-31b-force	17280	1440	{1: 17280}	0	0
+4 fim	transplante_gemma4-e4b-force	17280	1440	{1: 17280}	1	0
+4 fim	transplante_gpt-oss-120b	17280	1440	{1: 17280}	0	0
+4 fim	transplante_qwen3-14b-think	17184	1440	{1: 17184}	0	0
+4 fim	transplante_qwen3-32b-think	17280	1440	{1: 17280}	0	2
+4 fim	transplante_qwen3-4b-think	17280	1440	{1: 17280}	0	0
+4 fim	transplante_qwen3-8b-think	7136	1440	{1: 7136}	0	0
+4 equilibrado	fim4_gemma4-12b-force	3664	278	{4: 916}	0	0
+4 equilibrado	fim4_gemma4-31b-force	3544	284	{4: 886}	0	0
+4 equilibrado	fim4_gemma4-e4b-force	1600	134	{4: 400}	2	0
+4 equilibrado	fim4_gpt-oss-120b	1608	161	{4: 402}	0	0
+4 equilibrado	fim4_qwen3-14b-think	3000	221	{4: 750}	0	0
+4 equilibrado	fim4_qwen3-32b-think	2896	216	{4: 724}	0	0
+4 equilibrado	fim4_qwen3-4b-think	2536	183	{4: 634}	0	0
+4 equilibrado	fim4_qwen3-8b-think	120	15	{4: 30}	0	0
+4 ponto	corte_gemma4-12b-force	3664	278	{4: 916}	61	61
+4 ponto	corte_gemma4-31b-force	3544	284	{4: 886}	0	0
+4 ponto	corte_gemma4-e4b-force	1600	134	{4: 400}	0	0
+4 ponto	corte_gpt-oss-120b	1608	161	{4: 402}	0	0
+4 ponto	corte_qwen3-14b-think	3000	221	{4: 750}	0	0
+4 ponto	corte_qwen3-32b-think	2896	216	{4: 724}	0	0
+4 ponto	corte_qwen3-4b-think	2536	183	{4: 634}	0	0
+4 ponto	corte_qwen3-8b-think	120	15	{4: 30}	0	0
+4 curva	curva_gemma4-12b-force	1928	556	{2: 784, 1: 360}	17	17
+4 curva	curva_gemma4-31b-force	1840	545	{2: 740, 1: 360}	0	0
+4 curva	curva_gemma4-e4b-force	1056	447	{1: 360, 2: 348}	0	0
+4 curva	curva_gpt-oss-120b	944	433	{1: 360, 2: 292}	0	0
+4 curva	curva_qwen3-14b-think	1856	547	{2: 748, 1: 360}	0	0
+4 curva	curva_qwen3-32b-think	1776	537	{2: 708, 1: 360}	1	1
+4 curva	curva_qwen3-4b-think	1600	515	{2: 620, 1: 360}	0	0
+4 curva	curva_qwen3-8b-think	200	95	{1: 80, 2: 60}	0	0
+5	cot_gemma4-12b-force	8562	1427	{1: 8562}	28	28
+5	cot_gemma4-31b-force	8640	1440	{1: 8640}	1	1
+5	cot_gemma4-e4b-force	8640	1440	{1: 8640}	0	0
+5	cot_gpt-oss-120b	8640	1440	{1: 8640}	0	0
+5	cot_qwen3-14b-think	8640	1440	{1: 8640}	0	0
+5	cot_qwen3-32b-think	8640	1440	{1: 8640}	0	0
+5	cot_qwen3-4b-think	8640	1440	{1: 8640}	0	0
+5	cot_qwen3-8b-think	1854	309	{1: 1854}	0	0
+6 origem	qa_origem_gemma4-12b-force	5274	2637	{1: 5274}	203	203
+6 origem	qa_origem_gemma4-31b-force	5274	2637	{1: 5274}	83	83
+6 origem	qa_origem_gemma4-e4b-force	5274	2637	{1: 5274}	117	0
+6 origem	qa_origem_gpt-oss-120b	5274	2637	{1: 5274}	0	0
+6 origem	qa_origem_qwen3-14b-think	5274	2637	{1: 5274}	0	0
+6 origem	qa_origem_qwen3-32b-think	5274	2637	{1: 5274}	2	2
+6 origem	qa_origem_qwen3-4b-think	5274	2637	{1: 5274}	2	2
+6 origem	qa_origem_qwen3-8b-think	5274	2637	{1: 5274}	3	7
+6 troca	qa_troca_gemma4-12b-force	15803	2625	{1: 14763, 3: 208, 2: 208}	38	38
+6 troca	qa_troca_gemma4-31b-force	16594	2630	{1: 15229, 3: 273, 2: 273}	3	3
+6 troca	qa_troca_gemma4-e4b-force	16322	2637	{1: 15697, 3: 125, 2: 125}	184	0
+6 troca	qa_troca_gpt-oss-120b	17050	2637	{1: 15515, 3: 307, 2: 307}	0	0
+6 troca	qa_troca_qwen3-14b-think	16849	2637	{1: 15534, 3: 263, 2: 263}	0	1
+6 troca	qa_troca_qwen3-32b-think	17044	2637	{1: 15504, 3: 308, 2: 308}	2	3
+6 troca	qa_troca_qwen3-4b-think	16424	2637	{1: 15664, 3: 152, 2: 152}	6	6
+6 troca	qa_troca_qwen3-8b-think	6993	1359	{1: 6743, 3: 50, 2: 50}	2	2

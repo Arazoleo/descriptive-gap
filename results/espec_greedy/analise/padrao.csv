@@ -1,0 +1,8 @@
+,U,W,D,P2,P3
+gemma4-31b,a+ 87%,(w#)+ 40%,lifo 19%,(ab)+ 98%,(abb)+ 100%
+qwen3-0.6b,a+ 100%,(w#)+ 12%,open-copy 3%,(ab)+ 85%,(abb)+ 77%
+qwen3-1.7b,a+ 79%,(w#)+ 64%,open-copy 57%,(ab)+ 95%,(abb)+ 94%
+qwen3-14b,a+ 100%,(w#)+ 15%,closers 13%,(ab)+ 99%,(abb)+ 89%
+qwen3-32b,a+ 100%,(w#)+ 5%,closers 5%,(ab)+ 67%,(abb)+ 64%
+qwen3-4b,a+ 94%,(w#)+ 7%,open-copy 6%,(ab)+ 96%,(abb)+ 84%
+qwen3-8b,a+ 100%,w#v 13%,fifo 6%,(ab)+ 96%,(abb)+ 82%

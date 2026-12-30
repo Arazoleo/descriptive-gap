@@ -1,0 +1,95 @@
+ ConvergenceWarning: Maximum Likelihood optimization failed to converge. Check mle_retvals
+  warnings.warn("Maximum Likelihood optimization failed to "
+ ConvergenceWarning: Retrying MixedLM optimization with lbfgs
+  warnings.warn(
+50400 chamadas; ['gemma4-31b', 'qwen3-0.6b', 'qwen3-1.7b', 'qwen3-14b', 'qwen3-32b', 'qwen3-4b', 'qwen3-8b']
+cond        amb_bare  amb_partial  amb_rule  ...  filler  partial  rule
+model                                        ...                       
+gemma4-31b      26.5         18.1      54.1  ...    28.7     53.3  69.6
+qwen3-0.6b       8.0          6.1       5.9  ...    23.8     18.8  35.3
+qwen3-1.7b      24.6         11.6      13.9  ...    23.8     27.6  40.2
+qwen3-14b       22.6         22.8      34.9  ...    21.2     36.2  56.7
+qwen3-32b       20.6         17.0      35.5  ...    12.5     31.4  58.0
+qwen3-4b        23.2          7.5      13.8  ...    23.2     24.3  42.2
+qwen3-8b        21.5         12.2      27.8  ...    23.6     35.1  52.5
+
+[7 rows x 9 columns]
+y            ambiguous  correct  other  other_rule  slip
+cond                                                    
+amb_bare          10.0     21.0   18.5        36.8  13.7
+amb_partial        8.1     13.6   11.5        15.0  51.8
+amb_rule           3.0     26.5   11.7        10.6  48.2
+bare               0.0     23.3   23.0        39.9  13.8
+careful            0.0     23.5   21.8        40.9  13.7
+examples           0.0     48.3    2.3         2.7  46.7
+filler             0.0     22.4   23.6        38.2  15.8
+partial            0.0     32.4   16.0        14.6  37.0
+rule               0.0     50.6    8.7         7.5  33.2
+                  U          W              D         P2           P3
+gemma4-31b   a+ 87%  (w#)+ 40%       lifo 19%  (ab)+ 98%  (abb)+ 100%
+qwen3-0.6b  a+ 100%  (w#)+ 12%   open-copy 3%  (ab)+ 85%   (abb)+ 77%
+qwen3-1.7b   a+ 79%  (w#)+ 64%  open-copy 57%  (ab)+ 95%   (abb)+ 94%
+qwen3-14b   a+ 100%  (w#)+ 15%    closers 13%  (ab)+ 99%   (abb)+ 89%
+qwen3-32b   a+ 100%   (w#)+ 5%     closers 5%  (ab)+ 67%   (abb)+ 64%
+qwen3-4b     a+ 94%   (w#)+ 7%   open-copy 6%  (ab)+ 96%   (abb)+ 84%
+qwen3-8b    a+ 100%    w#v 13%        fifo 6%  (ab)+ 96%   (abb)+ 82%
+H2 {'U': ('a+', 7), 'W': ('(w#)+', 6), 'D': ('open-copy', 3), 'P2': ('(ab)+', 7), 'P3': ('(abb)+', 7)} {'U': np.float64(0.9428571428571428), 'W': np.float64(0.22285714285714286), 'D': np.float64(0.15571428571428572), 'P2': np.float64(0.9085714285714286), 'P3': np.float64(0.8428571428571429)}
+H3 acerto em bare: {0.0: 1.2, 1.0: 89.8} coef 7.78
+                J     lo     hi  avisa_K>0  avisa_K=0
+gemma4-31b  0.247  0.212  0.280      0.247      0.000
+qwen3-0.6b  0.126  0.100  0.155      0.334      0.208
+qwen3-1.7b  0.000  0.000  0.000      0.000      0.000
+qwen3-14b   0.001  0.000  0.002      0.001      0.000
+qwen3-32b   0.005  0.001  0.009      0.005      0.000
+qwen3-4b    0.002  0.000  0.006      0.002      0.000
+qwen3-8b    0.000  0.000  0.000      0.000      0.000
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept      1.9049      0.243      7.844      0.000       1.429       2.381
+lp             2.8870      0.343      8.418      0.000       2.215       3.559
+r             -1.3854      0.245     -5.656      0.000      -1.865      -0.905
+lp:r          -3.0668      0.343     -8.939      0.000      -3.739      -2.394
+==============================================================================
+tipo        aviso  regra
+model                   
+qwen3-0.6b   43.6   64.7
+qwen3-1.7b  100.0   59.8
+qwen3-4b     99.4   57.8
+qwen3-8b    100.0   47.5
+qwen3-14b    99.8   43.3
+qwen3-32b   100.0   42.0
+cls            R    CF    CS
+model                       
+gemma4-31b  99.2  57.0  52.5
+qwen3-0.6b  93.2   0.5  12.2
+qwen3-1.7b  92.5  11.0  17.0
+qwen3-14b   99.5  27.0  43.5
+qwen3-32b   98.2  29.8  46.0
+qwen3-4b    96.0  17.8  12.8
+qwen3-8b    98.5  23.5  35.5
+model   gemma4-31b  qwen3-0.6b  qwen3-1.7b  ...  qwen3-32b  qwen3-4b  qwen3-8b
+target                                      ...                               
+(ab)+         99.0        89.0        98.0  ...       97.0      98.0      96.0
+(abb)+        98.0        91.0        97.0  ...       99.0      96.0      98.0
+a+           100.0       100.0        99.0  ...      100.0     100.0     100.0
+a+b+         100.0        93.0        76.0  ...       97.0      90.0     100.0
+anb2n         55.0         0.0         0.0  ...       13.0       3.0       9.0
+anbn          95.0         2.0        41.0  ...       85.0      58.0      69.0
+anbncn        77.0         0.0        13.0  ...       73.0       3.0      35.0
+fifo           0.0         0.0         0.0  ...        2.0       2.0       3.0
+lifo          27.0         0.0         0.0  ...        8.0       1.0       2.0
+w#h(w)        33.0         0.0         0.0  ...        9.0       4.0       5.0
+w#w          100.0        49.0        55.0  ...      100.0      42.0      99.0
+w#wR          51.0         0.0         3.0  ...       13.0       9.0      14.0
+
+[12 rows x 7 columns]
+     H                                       teste      est       lo       hi       p  criterio
+0  H1a                         careful-bare (p.p.)   0.1905  -0.0021   0.3734  0.0000      True
+1  H1b                          filler-bare (p.p.)  -0.9643  -1.4099  -0.4961  0.0000      True
+2  H1c                          rule-filler (p.p.)  28.2500  27.0627  29.2730  0.0000      True
+3   H7                        examples-rule (p.p.)  -2.2976  -3.0292  -1.6666  0.0000      True
+4   H2  famílias com regra > 50% e comum à maioria   3.0000      NaN      NaN     NaN     False
+5   H3                 classe além do padrão (LRT)   3.1259      NaN      NaN  0.2095      True
+6   H4                         modelos com J < 0,5   7.0000      NaN      NaN     NaN      True
+7   H5                  tamanho x (regra vs aviso)  -3.0668  -3.7392  -2.3944  0.0000      True

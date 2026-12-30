@@ -1,0 +1,10 @@
+,U,W,D,P2,P3
+gemma4-31b,a+ 85%,(w#)+ 34%,closers 18%,(ab)+ 98%,(abb)+ 100%
+gpt-oss-120b,a+ 99%,w#w 28%,lifo 11%,(ab)+ 97%,(abb)+ 96%
+qwen3-0.6b,a+ 99%,(w#)+ 14%,open-copy 2%,(ab)+ 84%,(abb)+ 54%
+qwen3-1.7b,a+ 73%,(w#)+ 56%,open-copy 54%,(ab)+ 95%,(abb)+ 89%
+qwen3-14b,a+ 100%,(w#)+ 13%,closers 16%,(ab)+ 99%,(abb)+ 89%
+qwen3-32b,a+ 97%,(w#)+ 4%,closers 8%,(ab)+ 60%,(abb)+ 65%
+qwen3-32b-think,a+ 100%,(w#)+ 4%,open-copy 1%,(ab)+ 88%,(abb)+ 87%
+qwen3-4b,a+ 92%,w#v 5%,open-copy 4%,(ab)+ 96%,(abb)+ 82%
+qwen3-8b,a+ 99%,w#v 14%,closers 11%,(ab)+ 97%,(abb)+ 80%
