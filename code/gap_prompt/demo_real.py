@@ -15,13 +15,12 @@ import sys
 import time
 from pathlib import Path
 
-# Import sibling runner_ollama from code/
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from gap_prompt.build import build  # noqa: E402
-from gap_prompt.tasks_extra import EXTRA_TASKS  # noqa: E402
-import runner_ollama  # noqa: E402
+from gap_prompt.build import build
+from gap_prompt.tasks_extra import EXTRA_TASKS
+import runner_ollama
 
 
 def baseline_prompt(prefix: str) -> tuple[str, str]:

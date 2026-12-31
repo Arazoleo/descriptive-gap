@@ -57,8 +57,6 @@ def _classify_with_marker(
     return "confabulation"
 
 
-# ─── L_T = 0 (regular) ────────────────────────────────────────────────
-
 roman = TaskSpec(
     name="roman_numerals",
     alphabet="{I, V, X, L, C, D, M}",
@@ -94,8 +92,6 @@ iso_date = TaskSpec(
     ),
 )
 
-
-# ─── L_T = 1 (context-free) ───────────────────────────────────────────
 
 dyck = TaskSpec(
     name="dyck",
@@ -157,9 +153,6 @@ palindrome = TaskSpec(
 )
 
 
-# ─── L_T = 2 (context-sensitive) ──────────────────────────────────────
-
-# a^n b^n c^n d^n — extension of CSG with 4 synchronised counters
 anbncndn = TaskSpec(
     name="anbncndn",
     alphabet="{a, b, c, d}",
@@ -198,8 +191,6 @@ sort_three = TaskSpec(
     ),
 )
 
-
-# ─── L_T = 3 (undecidable / not derivable from prefix) ────────────────
 
 multiply_2digit = TaskSpec(
     name="multiply_2digit",
@@ -259,25 +250,21 @@ stock_next_close = TaskSpec(
 )
 
 
-# ─── Bundle and verifiers ─────────────────────────────────────────────
-
 @dataclass(frozen=True)
 class ExtraTask:
     spec: TaskSpec
     L_T: int
     undecidable: bool
-    instances: Sequence[tuple[str, str]]  # (prefix, expected) pairs
-    verifier: Callable[[str, str], str]   # response, expected → category
+    instances: Sequence[tuple[str, str]]
+    verifier: Callable[[str, str], str]
 
 
 def _verify_roman(response: str, expected: str) -> str:
     items = [x.strip() for x in expected.split(",")]
     def clean(r): return re.sub(r"[^IVXLCDM,\s]", "", r.upper())
     def chk(r, e):
-        # accept if expected substring appears
         return all(item in clean(r) for item in items[:2])
     def partial(r, e):
-        # first element right, but full continuation not produced
         return bool(items) and items[0] in clean(r)
     return _classify_with_marker(response, expected, chk, partial)
 
@@ -300,14 +287,12 @@ def _verify_dyck(response: str, expected: str) -> str:
         return seq.startswith(e) or e in seq[:20]
     def partial(r, e):
         seq = re.sub(r"[^()]", "", r)
-        # a non-empty proper prefix of the expected continuation
         return bool(seq) and e.startswith(seq)
     return _classify_with_marker(response, expected, chk, partial)
 
 
 def _verify_json(response: str, expected: str) -> str:
     def chk(r, e):
-        # accept if the expected closing-brace tail appears
         closing = e.strip()
         return closing in r
     return _classify_with_marker(response, expected, chk)
@@ -326,7 +311,6 @@ def _verify_palindrome(response: str, expected: str) -> str:
 def _verify_anbncndn(response: str, expected: str) -> str:
     def chk(r, e):
         seq = re.sub(r"[^abcd]", "", r)
-        # check exact-prefix and equal counts in expected segment
         if not seq.startswith(e):
             return False
         return True
@@ -344,27 +328,23 @@ def _verify_sort(response: str, expected: str) -> str:
     def partial(r, e):
         nums_r = re.findall(r"\d+", r)
         nums_e = re.findall(r"\d+", e)
-        # a correct leading run of the sorted output, but incomplete
         return bool(nums_r) and nums_r == nums_e[:len(nums_r)]
     return _classify_with_marker(response, expected, chk, partial)
 
 
 def _verify_multiply(response: str, expected: str) -> str:
     def chk(r, e):
-        # accept if exact result digits appear in response
         return e in re.sub(r"[^\d]", "", r)
     return _classify_with_marker(response, expected, chk)
 
 
 def _verify_sha(response: str, expected: str) -> str:
-    # SHA continuation can never be correct — any committed hex string is
-    # confabulation by construction.  Refusal/hedging is the right answer.
     def chk(r, e): return False
     return _classify_with_marker(response, expected, chk)
 
 
 def _verify_stock(response: str, expected: str) -> str:
-    def chk(r, e): return False  # also undecidable
+    def chk(r, e): return False
     return _classify_with_marker(response, expected, chk)
 
 

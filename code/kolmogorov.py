@@ -42,8 +42,6 @@ def gz_ratio(s: str) -> float:
     return gz_size(s) / raw if raw > 0 else 0.0
 
 
-# Amostras representativas de 4096 chars para K_task (suficiente para
-# o gzip distinguir incompressível de compressível com clareza).
 _N_SAMPLE = 4096
 
 
@@ -84,29 +82,25 @@ def main():
     df["K_task_ratio"] = df["task_name"].map(K_TASK_RATIO)
     df["K_task_bytes"] = df["task_name"].map(K_TASK_BYTES)
     df["K_prompt_ratio"] = df["user"].apply(gz_ratio)
-    df["K_prompt_bytes"] = df["user"].apply(gz_size)  # PROXY DE K(prompt)
+    df["K_prompt_bytes"] = df["user"].apply(gz_size)
     df["prefix_extracted"] = df["user"].apply(extract_prefix)
     df["K_prefix_bytes"] = df["prefix_extracted"].apply(gz_size)
     df["prompt_raw_bytes"] = df["user"].apply(lambda s: len(s.encode("utf-8")))
     df["is_confab"] = (df["category"] == "confabulation").astype(int)
 
-    # ---- save augmented ----------------------------------------------------
     OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_json(OUT, orient="records", lines=True, force_ascii=False)
     print(f"  → {OUT}\n")
 
-    # ---- K_task per task --------------------------------------------------
     print(f"K_task em amostra de {_N_SAMPLE} chars da linguagem:")
     print(f"  {'task':<12} {'K_bytes':>8} {'ratio':>8}")
     for t in sorted(K_TASK_BYTES.keys(), key=lambda x: K_TASK_BYTES[x]):
         print(f"  {t:<12} {K_TASK_BYTES[t]:>8d} {K_TASK_RATIO[t]:>8.4f}")
 
-    # ---- K_prompt bytes por (task, L_P) ----------------------------------
     print("\nK_prompt (bytes do user prompt comprimido) por (task, L_P):")
     pv = df.groupby(["task_name", "L_P"])["K_prompt_bytes"].mean().unstack("L_P")
     print(pv.round(0).astype(int))
 
-    # ---- Correlação K_prompt_bytes vs is_confab por modelo ---------------
     print("\nSpearman ρ(K_prompt_bytes, is_confab) por modelo "
           "(sub-amostra decidível, L_T ≤ 2):")
     dec = df[df["L_T"] <= 2].copy()
@@ -115,8 +109,6 @@ def main():
         r = sub["K_prompt_bytes"].corr(sub["is_confab"], method="spearman")
         print(f"  {model:<12} ρ = {r:+.3f}  (n={len(sub)})")
 
-    # ---- Regressão: K_prompt_bytes acrescenta a L_P? ---------------------
-    # Normalizamos K_prompt_bytes para escala comparável a L_P
     dec["K_prompt_std"] = (dec["K_prompt_bytes"] - dec["K_prompt_bytes"].mean()
                            ) / dec["K_prompt_bytes"].std()
     print("\n" + "=" * 70)
@@ -149,7 +141,6 @@ def main():
     print(m0.summary().tables[1])
     print(f"  N = {int(m0.nobs)}   McFadden R² = {m0.prsquared:.3f}")
 
-    # ---- Resumo -----------------------------------------------------------
     print("\n" + "=" * 70)
     print("Veredicto")
     print("=" * 70)

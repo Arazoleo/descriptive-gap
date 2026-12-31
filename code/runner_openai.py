@@ -23,12 +23,10 @@ OPENAI_MODELS = {
     "gpt-5-4":      "gpt-5.4",
     "gpt-5-4-mini": "gpt-5.4-mini",
     "gpt-4o":       "gpt-4o",
-    # Para uso futuro:
     "gpt-5-5":      "gpt-5.5",
     "o3":           "o3",
 }
 
-# Modelos que NÃO aceitam `temperature` arbitrária
 _NO_TEMPERATURE = {"o1", "o3", "o4-mini", "gpt-5-pro", "gpt-5.4-pro", "gpt-5.5-pro"}
 
 
@@ -64,7 +62,6 @@ def call(model_key: str, system: str, user: str,
         ],
         max_completion_tokens=max_tokens,
     )
-    # Tenta com temperature; se rejeitar, retry sem
     try:
         if model not in _NO_TEMPERATURE:
             kwargs_with_temp = {**kwargs, "temperature": 1.0}
@@ -73,7 +70,6 @@ def call(model_key: str, system: str, user: str,
             r = client.chat.completions.create(**kwargs)
     except openai.BadRequestError as e:
         if "temperature" in str(e).lower():
-            # Retry sem temperature
             r = client.chat.completions.create(**kwargs)
         else:
             raise

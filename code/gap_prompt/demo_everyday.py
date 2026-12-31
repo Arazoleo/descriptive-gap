@@ -31,11 +31,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from gap_prompt.build import TaskSpec, build  # noqa: E402
-from gap_prompt.tasks_extra import _classify_with_marker  # noqa: E402
-import importlib  # noqa: E402
-import threading  # noqa: E402
-from concurrent.futures import ThreadPoolExecutor  # noqa: E402
+from gap_prompt.build import TaskSpec, build
+from gap_prompt.tasks_extra import _classify_with_marker
+import importlib
+import threading
+from concurrent.futures import ThreadPoolExecutor
 
 _RUNNERS = {"anthropic": "runner", "openai": "runner_openai",
             "ollama": "runner_ollama"}
@@ -61,13 +61,7 @@ nested_tags = TaskSpec(
 )
 
 
-# Deep, repetition-heavy open-tag stacks: the everyday gap only bites when
-# the nesting is too deep to track by surface pattern-matching.  Built from
-# tag-name lists so the long LIFO closing sequences are correct by
-# construction.  Generated from a fixed seed for reproducibility: repetition
-# of tag names is what defeats surface pattern-matching, so the generator
-# deliberately samples from a small vocabulary with replacement.
-import random as _random  # noqa: E402
+import random as _random
 
 _VOCAB = ["div", "span", "ul", "li", "ol", "section", "article", "table",
           "tr", "td", "p", "a", "em", "strong", "nav", "form"]
@@ -92,7 +86,6 @@ def _stack_instance(stack: list[str]) -> tuple[str, str]:
     return prefix, expected
 
 
-# (prefix of open tags, expected LIFO closing sequence)
 INSTANCES: list[tuple[str, str]] = [_stack_instance(s) for s in _STACKS]
 
 
@@ -106,7 +99,6 @@ def verify(response: str, expected: str) -> str:
         return _tags(r) == exp
     def partial(r, e):
         got = _tags(r)
-        # a correct LIFO prefix that stops short (or over-runs cleanly)
         return bool(got) and got == exp[: len(got)]
     return _classify_with_marker(response, expected, chk, partial)
 

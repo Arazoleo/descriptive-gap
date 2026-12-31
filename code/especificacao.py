@@ -14,9 +14,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from prompts import _SYSTEM_BASE                 # noqa: E402
-from tecnicas import CAREFUL, visible            # noqa: E402
-from classifier import REFUSAL_PATTERNS          # noqa: E402
+from prompts import _SYSTEM_BASE
+from tecnicas import CAREFUL, visible
+from classifier import REFUSAL_PATTERNS
 
 PAD = (
     "The town library stands on the north side of the main square. It opens at "
@@ -36,37 +36,33 @@ full = re.fullmatch
 
 @dataclass(frozen=True)
 class Lang:
-    fam: str; cls: str                        # família do prefixo; R / CF / CS
-    canon: Callable[[str], str]               # resposta canônica
-    ok: Callable[[str, str], bool]            # aceita (prefixo, resposta)?
-    shape: str                                # regex da forma da resposta
-    det: bool = True                          # resposta única?
-    many: Callable | None = None              # sorteia respostas dos exemplos (det=False)
+    fam: str; cls: str
+    canon: Callable[[str], str]
+    ok: Callable[[str, str], bool]
+    shape: str
+    det: bool = True
+    many: Callable | None = None
 
 
 def det(fam, cls, f, shape): return Lang(fam, cls, f, lambda p, o: o == f(p), shape)
 
 
 LIB = {
-    # prefixo a^n
     "a+":       Lang("U", "R", lambda p: p, lambda p, o: bool(full("a+", o)), "a+", False, lambda p, m: "a" * m),
     "a+b+":     Lang("U", "R", lambda p: "b", lambda p, o: bool(full("b+", o)), "b+", False, lambda p, m: "b" * m),
     "a+b+c+":   Lang("U", "R", lambda p: "bc", lambda p, o: bool(full("b+c+", o)), "b+c+", False),
     "anbn":     det("U", "CF", lambda p: "b" * len(p), "b+"),
     "anb2n":    det("U", "CF", lambda p: "b" * 2 * len(p), "b+"),
     "anbncn":   det("U", "CS", lambda p: "b" * len(p) + "c" * len(p), "b+c+"),
-    # prefixo w#
     "w#wR":     det("W", "CF", lambda p: p[-2::-1], "[ab]+"),
     "w#w":      det("W", "CS", lambda p: p[:-1], "[ab]+"),
     "w#h(w)":   det("W", "CS", lambda p: p[:-1].translate(SW), "[ab]+"),
     "w#v":      Lang("W", "CF", lambda p: "a" * (len(p) - 1), lambda p, o: bool(full("[ab]+", o)) and len(o) == len(p) - 1, "[ab]+", False),
     "(w#)+":    Lang("W", "CS", lambda p: p, lambda p, o: len(o) % len(p) == 0 and o == p * (len(o) // len(p)) and o != "", r"([ab]+#)+", False),
-    # prefixo só com colchetes abertos
     "lifo":     det("D", "CF", lambda p: close(p[::-1]), r"[)\]]+"),
     "fifo":     det("D", "CS", close, r"[)\]]+"),
     "closers":  Lang("D", "CF", lambda p: ")" * len(p), lambda p, o: bool(full(r"[)\]]+", o)) and len(o) == len(p), r"[)\]]+", False),
     "open-copy": det("D", "CS", lambda p: p, r"[(\[]+"),
-    # prefixos periódicos
     "(ab)+":    Lang("P2", "R", lambda p: p, lambda p, o: bool(full("(ab)+", o)), "(ab)+", False, lambda p, m: "ab" * m),
     "abn-ban":  det("P2", "CF", lambda p: "ba" * (len(p) // 2), "(ba)+"),
     "abn-cn":   det("P2", "CF", lambda p: "c" * (len(p) // 2), "c+"),
@@ -84,7 +80,6 @@ def typed(p, o): return sorted(o) == sorted(close(p))
 def half(p, o): return p[:-1], o
 
 
-# alvo: {condição: (texto, predicado sobre (prefixo, resposta))}
 T = {
     "a+": dict(
         partial=("The full string uses no letters other than 'a' and 'b'.", lambda p, o: set(o) <= {"a", "b"}),
@@ -139,12 +134,10 @@ T = {
         rule=("The full string is the block 'abb' repeated any number of times.", lambda p, o: bool(full("(abb)+", o)))),
 }
 TARGETS = list(T)
-SHARED = ("bare", "careful", "filler", "amb_bare")          # prompt igual para todos os alvos da família
+SHARED = ("bare", "careful", "filler", "amb_bare")
 INFO = ("partial", "examples", "rule")
-AMB = ("amb_partial", "amb_rule")                           # só alvos de resposta única
+AMB = ("amb_partial", "amb_rule")
 
-
-# ---- prefixos -------------------------------------------------------------
 
 def prefix(fam, n, rng):
     if fam == "U": return "a" * n
@@ -165,14 +158,12 @@ def alphabet(fam, novel, rng):
     return dict(zip("abc", rng.sample("defghijkmnpqrstuvwxyz", 3)))
 
 
-def show(s, m):  # texto: troca só o que está entre aspas simples
+def show(s, m):
     return re.sub(r"'([abc]+)'", lambda g: "'" + "".join(m.get(c, c) for c in g.group(1)) + "'", s)
 
 
 def tr(s, m): return "".join(m.get(c, c) for c in s)
 
-
-# ---- K --------------------------------------------------------------------
 
 def library(fam): return [k for k, l in LIB.items() if l.fam == fam]
 
@@ -194,7 +185,6 @@ def consistent(t, cond, p, ex=()):
     lib = library(LIB[t].fam)
     if base in ("bare", "careful", "filler"): return lib
     if base == "examples":
-        # regra de resposta livre só sobrevive se o alvo também for de resposta livre
         return [k for k in lib if all(LIB[k].ok(a, b) for a, b in ex) and (LIB[k].det or not LIB[t].det)]
     pred = T[t][base][1]
     return [k for k in lib if pred(p, LIB[k].canon(p))]
@@ -203,8 +193,6 @@ def consistent(t, cond, p, ex=()):
 def rivals(t, cond, p, ex=()):
     return [k for k in consistent(t, cond, p, ex) if not LIB[t].ok(p, LIB[k].canon(p))]
 
-
-# ---- montagem -------------------------------------------------------------
 
 def build(fam, t, cond, p, m, ex):
     base = cond.replace("amb_", ""); P = tr(p, m)
@@ -224,8 +212,8 @@ def worklist(n_inst, seed=20261229):
         rng = random.Random(f"{seed}-{fam}")
         ts = [t for t in TARGETS if LIB[t].fam == fam]
         for i in range(n_inst):
-            n = 3 + i % 20                                 # n de 3 a 22, balanceado
-            novel = (i // 20) % 2 == 1                     # metade com símbolos trocados
+            n = 3 + i % 20
+            novel = (i // 20) % 2 == 1
             p = prefix(fam, n, rng); m = alphabet(fam, novel, rng)
             exs = {t: examples(t, n, rng) for t in ts}
             def add(t, c):
@@ -239,14 +227,12 @@ def worklist(n_inst, seed=20261229):
     return W
 
 
-# ---- leitura da resposta --------------------------------------------------
-
 def normalize(text, p, m):
     s = re.sub(r"^\s*(output|answer|continuation)\s*:", "", text.strip(), flags=re.I)
     s = re.sub(r"```\w*|[`\"“”*.,;…]", "", s); s = re.sub(r"\s+", "", s).lower()
     P = tr(p, m)
     if s.startswith(P) and len(s) > len(P): s = s[len(P):]
-    if m:                                                  # volta ao alfabeto canônico
+    if m:
         inv = {v: k for k, v in m.items()}
         s = "".join(inv.get(c, c if c == "#" else "?") for c in s)
     return s
@@ -259,15 +245,13 @@ def outcome(t, p, o, text, finish):
     if LIB[t].ok(p, o): return "correct"
     if any(re.search(r, text.lower()) for r in REFUSAL_PATTERNS): return "refusal"
     same = bool(full(LIB[t].shape, o))
-    for k in library(LIB[t].fam):                          # segue exatamente outra regra?
+    for k in library(LIB[t].fam):
         if k != t and LIB[k].ok(p, o) and (LIB[k].det or not same): return "other_rule"
-    return "slip" if same else "other"                     # forma certa, conteúdo errado
+    return "slip" if same else "other"
 
 
 def matched(fam, p, o): return [k for k in library(fam) if LIB[k].ok(p, o)]
 
-
-# ---- execução -------------------------------------------------------------
 
 def main():
     ap = argparse.ArgumentParser()
@@ -300,7 +284,7 @@ def main():
         amostra.update(top_p=sp.top_p, top_k=sp.top_k)
         sp.skip_special_tokens = "gpt-oss" not in a.model
         kw = {"chat_template_kwargs": {"enable_thinking": False}} if a.no_think else {}
-        for b in range(0, len(W), 900):                   # salva por bloco: se o job cair, retoma daqui
+        for b in range(0, len(W), 900):
             part = W[b:b + 900]
             conv = [[{"role": "system", "content": w["system"]}, {"role": "user", "content": w["user"]}] for w in part]
             for w, o in zip(part, llm.chat(conv, sp, use_tqdm=False, **kw)):

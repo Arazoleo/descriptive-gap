@@ -17,7 +17,7 @@ def raciocinio(raw, model):
 def monta(tok, model, sistema, pedido, t, aberto=False):
     msg = [{"role": "system", "content": sistema}, {"role": "user", "content": pedido}]; kw = {} if "gpt-oss" in model else {"enable_thinking": True}
     p = tok.apply_chat_template(msg, tokenize=False, add_generation_prompt=True, **kw)
-    if aberto: return p + ("<|channel|>analysis<|message|>" if "gpt-oss" in model else "<|channel>thought\n" if "gemma-4" in model else "<think>") + t   # segue raciocinando
+    if aberto: return p + ("<|channel|>analysis<|message|>" if "gpt-oss" in model else "<|channel>thought\n" if "gemma-4" in model else "<think>") + t
     if "gpt-oss" in model: return p + "<|channel|>analysis<|message|>" + t + "<|end|><|start|>assistant<|channel|>final<|message|>"
     if "gemma-4" in model: return p + "<|channel>thought\n" + t + "<channel|>"
     return p + "<think>" + t + "</think>\n\n"

@@ -11,10 +11,9 @@ for w in W:
     for t in ts:
         k = w["K"][t] if w["target"] is None else w["K"]; K[t, w["cond"]].add(k)
         c = LIB[t].canon(p)
-        # resposta canônica exibida (com e sem eco do prefixo) tem de ser lida como correta
         for txt in (tr(c, m), tr(p + c, m), " ".join(tr(c, m))):
             assert outcome(t, p, normalize(txt, p, m), txt, "stop") == "correct", (t, p, txt, normalize(txt, p, m))
-        for r in library(w["fam"]):                         # cada rival é lido como outra regra ou deslize
+        for r in library(w["fam"]):
             if r != t and not LIB[t].ok(p, LIB[r].canon(p)):
                 txt = tr(LIB[r].canon(p), m); y = outcome(t, p, normalize(txt, p, m), txt, "stop")
                 assert y in ("other_rule", "slip"), (t, r, p, y)

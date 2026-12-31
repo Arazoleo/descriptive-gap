@@ -11,11 +11,11 @@ for _, r in D.iterrows():
         a = serve([x for l in an["answer"] for x in l], q)
         if a: U.append(dict(id=str(r["id"]), q=q, leituras=[a]))
         continue
-    if not all(t == "multipleQAs" for t in tipos): continue           # anotadores discordam: fora
+    if not all(t == "multipleQAs" for t in tipos): continue
     p = an["qaPairs"][0]; L = []
     for dq, al in zip(p["question"], p["answer"]):
         a = serve(al, q)
-        if not a or any(tok(x) in tok(y) or tok(y) in tok(x) for x in a for l in L for y in l["a"]): continue   # respostas têm de ser distinguíveis
+        if not a or any(tok(x) in tok(y) or tok(y) in tok(x) for x in a for l in L for y in l["a"]): continue
         L.append(dict(q=lim(dq), a=a))
     if len(L) < 2 or tok(L[0]["q"]) == tok(q) or any(tok(x) in tok(L[0]["q"]) for x in L[0]["a"]): continue
     M.append(dict(id=str(r["id"]), q=q, dita=L[0]["q"], leituras=[l["a"] for l in L]))

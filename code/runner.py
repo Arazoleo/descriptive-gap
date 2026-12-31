@@ -17,7 +17,7 @@ from dataclasses import dataclass
 import anthropic
 from dotenv import load_dotenv
 
-load_dotenv()  # ANTHROPIC_API_KEY a partir de .env no CWD
+load_dotenv()
 
 MODELS = {
     "haiku-4-5":  "claude-haiku-4-5",
@@ -26,7 +26,6 @@ MODELS = {
     "fable-5":    "claude-fable-5",
 }
 
-# Modelos que NÃO aceitam `temperature` (usam adaptive thinking)
 _NO_TEMPERATURE = {"claude-opus-4-7", "claude-fable-5"}
 
 

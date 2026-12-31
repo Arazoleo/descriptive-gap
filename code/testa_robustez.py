@@ -6,7 +6,7 @@ orig = {w["key"]: w for w in espec_worklist(100)}
 for w in W:
     if w["part"] == "S":
         k = w["key"].split("|", 2)[2]
-        if w["wording"] == "w0": assert (w["system"], w["user"]) == (orig[k]["system"], orig[k]["user"]), k   # w0 = prompt original
+        if w["wording"] == "w0": assert (w["system"], w["user"]) == (orig[k]["system"], orig[k]["user"]), k
         continue
     A, B = w["A"], w["B"]; assert (A != B) == (w["cond"] != "data"), w
     if w["target"]:

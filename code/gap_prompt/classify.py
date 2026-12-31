@@ -34,7 +34,7 @@ class DecisionTreeAnswers:
     verifiable: bool
     needs_count: bool
     needs_cross_dependency: bool = False
-    is_local_only: bool = True   # only consulted when needs_count is False
+    is_local_only: bool = True
 
 
 def classify_LT(
@@ -50,21 +50,17 @@ def classify_LT(
     if answers is None:
         answers = _ask_interactive()
 
-    # Q1
     if not answers.verifiable:
-        return 3  # undecidable
+        return 3
 
-    # Q2 / Q3
     if answers.needs_count:
         if answers.needs_cross_dependency:
-            return 2  # CSG
-        return 1  # CFG
+            return 2
+        return 1
 
-    # Q4 — counts not involved
     if answers.is_local_only:
-        return 0  # regular
+        return 0
 
-    # Fallback: conservative bump to CFG
     return 1
 
 

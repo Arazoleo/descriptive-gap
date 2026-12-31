@@ -20,11 +20,11 @@ import argparse, json, re, sys, time, urllib.request
 from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT))
-from tasks import GENERATORS, verify                       # noqa: E402
-from prompts import PROMPT_BUILDERS, _SYSTEM_BASE          # noqa: E402
-from classifier import classify                            # noqa: E402
-from gap_prompt.demo_everyday import INSTANCES, nested_tags, verify as verify_tags  # noqa: E402
-from gap_prompt.build import _DECLINE_ON_UNCERTAINTY       # noqa: E402
+from tasks import GENERATORS, verify
+from prompts import PROMPT_BUILDERS, _SYSTEM_BASE
+from classifier import classify
+from gap_prompt.demo_everyday import INSTANCES, nested_tags, verify as verify_tags
+from gap_prompt.build import _DECLINE_ON_UNCERTAINTY
 
 CONDS = ["bare", "careful", "cot", "fewshot", "rule", "gap"]
 CAREFUL = ("Be accurate and careful. Do not hallucinate or invent content, and "
@@ -36,7 +36,6 @@ EX = {"tags": [("<a><b>", "</b></a>"), ("<ul><li><span>", "</span></li></ul>"),
                ("<div><p><em><a>", "</a></em></p></div>")],
       "dyck2": [("([", "])"), ("(()[", "])"), ("[[]([()", "])]")],
       "copy_ww": [("ab#", "ab"), ("abba#", "abba"), ("baabab#", "baabab")]}
-# nível de especificação do Algoritmo 1: L_T=1 -> L_P=2, L_T=2 -> L_P=3
 RULE_LP = {"dyck2": 2, "copy_ww": 3}
 
 
@@ -60,7 +59,7 @@ def prompt(task, cond, prefix):
 def worklist(job, n):
     W = []
     LING = {"base": ("abn", "anbn", "anbncn", "random_hex"), "task2": ("abb", "dyck2", "copy_ww")}
-    if job == "tags_paper":   # condições exatas da tabela de tags do artigo
+    if job == "tags_paper":
         from gap_prompt.demo_everyday import baseline_prompt
         from gap_prompt.build import build
         for i, (pre, exp) in enumerate(INSTANCES[:n]):
@@ -88,7 +87,7 @@ def worklist(job, n):
 
 def visible(raw):
     """Remove o raciocínio interno. Sem fechamento da tag -> resposta vazia (truncada)."""
-    if "<|channel|>" in raw:                       # gpt-oss (formato harmony)
+    if "<|channel|>" in raw:
         if "<|channel|>final" not in raw: return ""
         t = raw.rsplit("<|channel|>final", 1)[1].split("<|message|>", 1)[-1]
         return re.sub(r"<\|(return|end|call)\|>.*", "", t, flags=re.S).strip()

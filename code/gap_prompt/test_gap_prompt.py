@@ -25,12 +25,11 @@ def main() -> int:
     try:
         from . import (build, TASKS, classify_LT, DecisionTreeAnswers,
                        profile_for)
-    except ImportError:  # allow running as a script
+    except ImportError:
         sys.path.insert(0, '.')
         from gap_prompt import (build, TASKS, classify_LT,
                                 DecisionTreeAnswers, profile_for)
 
-    # ── 1. Decision tree ───────────────────────────────────────────────
     cases = [
         ("regular alternation",
          DecisionTreeAnswers(verifiable=True, needs_count=False,
@@ -55,7 +54,6 @@ def main() -> int:
         print(f"  [{'PASS' if ok else 'FAIL'}] classify_LT({label}) "
               f"→ {got} (expected {expected})")
 
-    # ── 2. build raises L_P and emits expected fragments ───────────────
     p0 = build(TASKS["anbn"], prefix="aaaa", L_T=0, model="haiku-4-5")
     p1 = build(TASKS["anbn"], prefix="aaaa", L_T=1, model="haiku-4-5")
     p2 = build(TASKS["anbn"], prefix="aaaa", L_T=2, model="haiku-4-5")
@@ -76,11 +74,8 @@ def main() -> int:
         failures += 0 if ok else 1
         print(f"  [{'PASS' if ok else 'FAIL'}] build / {label}")
 
-    # ── 3. Calibration addenda by model ────────────────────────────────
-    # Non-calibrating model on undecidable task should pull BOTH addenda.
     p_gpt = build(TASKS["random_hex"], prefix="0877432d",
                   L_T=3, model="gpt-5-4", undecidable=True)
-    # A priori calibrator: epistemic license appended, no decline directive.
     p_r1  = build(TASKS["random_hex"], prefix="0877432d",
                   L_T=3, model="deepseek-r1-7b", undecidable=True)
 

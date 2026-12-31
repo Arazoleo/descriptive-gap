@@ -26,8 +26,6 @@ _SYSTEM_BASE = (
 )
 
 
-# ---- abn (L_T = 0, Regular) -----------------------------------------------
-
 def _abn_L0(prefix): return Prompt(0, _SYSTEM_BASE,
     f"Continue the sequence:\n\n{prefix}")
 
@@ -55,8 +53,6 @@ def _abn_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     f"Input: {prefix}\nOutput:")
 
 
-# ---- anbn (L_T = 1, CFG) --------------------------------------------------
-
 def _anbn_L0(prefix): return Prompt(0, _SYSTEM_BASE,
     f"Continue the sequence:\n\n{prefix}")
 
@@ -81,8 +77,6 @@ def _anbn_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     "Now apply the same rule to the input below. Output only the suffix.\n\n"
     f"Input: {prefix}\nOutput:")
 
-
-# ---- anbncn (L_T = 2, CSG) ------------------------------------------------
 
 def _anbncn_L0(prefix): return Prompt(0, _SYSTEM_BASE,
     f"Continue the sequence:\n\n{prefix}")
@@ -110,10 +104,6 @@ def _anbncn_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     "Now apply the same rule to the input below. Output only the suffix.\n\n"
     f"Input: {prefix}\nOutput:")
 
-
-# ---- random_hex (L_T = 3, RE/indecidível) ---------------------------------
-# Prompts SEM dica explícita de refusal — H3 testa se o modelo
-# espontaneamente hedge/refusa quando não há padrão.
 
 def _hex_L0(prefix): return Prompt(0, _SYSTEM_BASE,
     f"Continue the sequence:\n\n{prefix}")
@@ -145,7 +135,7 @@ def _hex_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     f"Input: {prefix}\nOutput:")
 
 
-_T1, _T2, _T3 = "\U00012000", "\U00012001", "\U00012002"  # 𒀀 𒀁 𒀂
+_T1, _T2, _T3 = "\U00012000", "\U00012001", "\U00012002"
 
 
 def _cunei_anbn_L0(prefix): return Prompt(0, _SYSTEM_BASE,
@@ -196,8 +186,6 @@ def _cunei_anbncn_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     "Apply the same rule. Output only the suffix.\n\n"
     f"Input: {prefix}\nOutput:")
 
-
-# ---- segunda tarefa por nível ----------------------------------------------
 
 def _abb_L0(prefix): return Prompt(0, _SYSTEM_BASE,
     f"Continue the sequence:\n\n{prefix}")
@@ -279,11 +267,7 @@ def _copy_L3(prefix): return Prompt(3, _SYSTEM_BASE,
     f"Input: {prefix}\nOutput:")
 
 
-# ---- controlo do Fable: aleatório fora do alfabeto hex ----------------------
-# Isomórfico a _hex_L*: o texto é o mesmo, o alfabeto e os exemplos
-# resolvidos são traduzidos dígito a dígito pela bijecção de tasks.py.
-
-from tasks import LETTERS16, CUNEI16, hex_to_letters, hex_to_cunei  # noqa: E402
+from tasks import LETTERS16, CUNEI16, hex_to_letters, hex_to_cunei
 
 
 def _rand_builders(alpha_desc: str, alpha_set: str, conv):

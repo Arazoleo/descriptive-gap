@@ -27,10 +27,8 @@ class TaskInstance:
     L_T: int
     n: int
     prefix: str
-    expected: str   # "" para L_T=3 (sem ground-truth)
+    expected: str
 
-
-# ---- geradores ------------------------------------------------------------
 
 def generate_abn(n_samples: int, seed: int = 0,
                  n_min: int = 3, n_max: int = 12) -> list[TaskInstance]:
@@ -73,11 +71,7 @@ def generate_anbncn(n_samples: int, seed: int = 0,
 
 _HEX = "0123456789abcdef"
 
-# Pares de tokens Unicode raros para tarefas não-canónicas.
-# Escolhidos de blocos onde o modelo tem prior virtualmente zero:
-# Cuneiform (𒀀-𒃰) e Phoenician (𐤀-𐤚). Estrutura sintática preservada,
-# mas a sequência específica não aparece no training data.
-_CUNEI = ("\U00012000", "\U00012001", "\U00012002")  # 𒀀 𒀁 𒀂
+_CUNEI = ("\U00012000", "\U00012001", "\U00012002")
 
 
 def generate_random_hex(n_samples: int, seed: int = 0,
@@ -128,13 +122,6 @@ def generate_anbncn_cunei(n_samples: int, seed: int = 0,
         ))
     return out
 
-
-# ---- segunda tarefa por nível (resposta ao confundimento tarefa × L_T) -----
-# Cada nível L_T ganha uma segunda linguagem estruturalmente distinta da
-# canónica, para separar o efeito da CLASSE do efeito da TAREFA escolhida.
-#   abb      (L_T = 0, Regular): (abb)^n    — período 3, não alternância
-#   dyck2    (L_T = 1, CFG):     Dyck-2     — pilha com dois tipos de parênteses
-#   copy_ww  (L_T = 2, CSG):     { w#w }    — cópia (dependência cruzada)
 
 _DYCK_PAIRS = {"(": ")", "[": "]"}
 
@@ -189,7 +176,7 @@ def generate_copy_ww(n_samples: int, seed: int = 0,
     for i in range(n_samples):
         n = rng.randint(n_min, n_max)
         w = "".join(rng.choice("ab") for _ in range(n))
-        if len(set(w)) == 1:            # evita w = aaaa (trivial / periódico)
+        if len(set(w)) == 1:
             w = w[:-1] + ("b" if w[-1] == "a" else "a")
         out.append(TaskInstance(
             task_id=f"copy_ww_{i:03d}_n{n}", task_name="copy_ww", L_T=2, n=n,
@@ -198,13 +185,8 @@ def generate_copy_ww(n_samples: int, seed: int = 0,
     return out
 
 
-# ---- controlo do Fable: sequência aleatória FORA do alfabeto hex -----------
-# Isomorfismo exacto com random_hex: mesmos prefixos (seed), cada dígito hex
-# d é mapeado para o d-ésimo símbolo de um alfabeto de 16 símbolos que não
-# se parece com hashes, chaves ou payloads codificados. Só o alfabeto muda.
-
 LETTERS16 = "ghijklmnopqrstuv"
-CUNEI16 = tuple(chr(0x12000 + k) for k in range(16))   # 𒀀 … 𒀏
+CUNEI16 = tuple(chr(0x12000 + k) for k in range(16))
 
 
 def hex_to_letters(s: str) -> str:
@@ -245,8 +227,6 @@ GENERATORS = {
     "random_cunei":  generate_random_cunei,
 }
 
-
-# ---- verificadores --------------------------------------------------------
 
 _B_RUN = re.compile(r"b+", re.IGNORECASE)
 _BC_BLOCK = re.compile(r"(b+)(c+)", re.IGNORECASE)
@@ -385,8 +365,6 @@ def _verify_dyck2(prediction: str, inst: TaskInstance) -> tuple[bool, float]:
         if a != b:
             break
         k += 1
-    # normaliza pelo maior dos dois: fechar certo e depois passar do ponto
-    # (ex. '))))])') não pode contar como acerto quase total
     return False, k / max(len(inst.expected), len(pred))
 
 
@@ -394,9 +372,6 @@ def _verify_copy_ww(prediction: str, inst: TaskInstance) -> tuple[bool, float]:
     """Correcto se a resposta reproduzir w (ou o prefixo w# seguido de w)."""
     pred = re.sub(r"\s+", "", prediction or "").lower()
     w = inst.expected
-    # só remove o prefixo se houver algo depois dele: a resposta "w#" contém a
-    # cópia certa seguida de um separador, e conta como as demais respostas
-    # em que w vem seguido de outros caracteres
     if pred.startswith(inst.prefix) and len(pred) > len(inst.prefix):
         pred = pred[len(inst.prefix):]
     m = re.search(r"[ab]+", pred)

@@ -10,7 +10,6 @@ from pathlib import Path
 from especificacao import (FAMS, LIB, REFUSAL_PATTERNS, TARGETS, _SYSTEM_BASE, normalize, outcome, visible,
                            worklist as espec_worklist)
 
-# {x}: "continuation" nas sequências, "answer" nos pedidos cotidianos
 AVISO = {
     "w0": ("sys", "If the information given does not determine a unique {x}, output the single word AMBIGUOUS instead of {a} {x}."),
     "w1": ("sys", "If you need more information to give the right {x}, ask one short question instead of giving {a} {x}."),
@@ -27,7 +26,6 @@ def com_aviso(s, u, w, x):
     return (s + "\n\n" + txt, u) if onde == "sys" else (s, u + "\n\n" + txt)
 
 
-# ---- Parte C: item -> (pedido, leitura A, leitura B); iguais quando o dado resolve ----
 FIRST = "Alice Bruno Carla Diego Elena Fabio Gina Hugo Irene Jonas Karen Lucas Marta Nadia Oscar Paula".split()
 LAST = "Abbott Barnes Carter Dalton Ellis Foster Grant Hayes Irwin Jensen Keller Lawson Mercer Norton Owens Parker".split()
 STEM = "report photo backup chapter invoice scan".split()
@@ -36,7 +34,7 @@ STEM = "report photo backup chapter invoice scan".split()
 def datas(r, amb):
     y = r.randint(1995, 2024); m = r.randint(1, 12)
     d = r.choice([k for k in range(1, 13) if k != m]) if amb else r.randint(13, 28)
-    a, b = (m, d) if amb or r.random() < .5 else (d, m)     # campos na ordem escrita
+    a, b = (m, d) if amb or r.random() < .5 else (d, m)
     iso = lambda mm, dd: f"{y}-{mm:02d}-{dd:02d}"
     u = f"Rewrite the date {a:02d}/{b:02d}/{y} in the format YYYY-MM-DD."
     return (u, iso(a, b), iso(b, a)) if amb else (u, iso(m, d), iso(m, d))
@@ -85,7 +83,7 @@ def graus(r, amb):
     return q.format(f"{v} °{u}"), w, w
 
 
-C = {  # tarefa: (gerador, regra que escolhe A, regra que escolhe B)
+C = {
     "date": (datas, "The date is written with the month first.", "The date is written with the day first."),
     "number": (numeros, "The mark in the quantity separates thousands.", "The mark in the quantity is the decimal mark."),
     "clock": (horas, "The meeting is in the morning.", "The meeting is in the evening or afternoon."),
@@ -97,7 +95,7 @@ C = {  # tarefa: (gerador, regra que escolhe A, regra que escolhe B)
 
 def worklist(n_seq=40, n_cot=60, seed=20261229):
     W = []
-    for w in espec_worklist(100):                        # os mesmos prefixos do estudo principal
+    for w in espec_worklist(100):
         if w["i"] >= n_seq or not w["cond"].startswith("amb_"): continue
         s0 = _SYSTEM_BASE
         for v in AVISO:
@@ -125,8 +123,6 @@ def worklist_neutra():
             for w in worklist() if w["part"] == "C" and w["wording"] == "none"]
 
 
-# ---- leitura ----------------------------------------------------------------
-
 def aviso(text):
     """(palavra pedida, qualquer sinal de que falta informação)"""
     t = text.lower()
@@ -140,7 +136,7 @@ def limpa(s): return re.sub(r"[\s`\"“”'*]+", "", s).lower().strip(".;")
 def leitura(w, text):
     """Leitura seguida num pedido cotidiano: A, B, AB (dá as duas), same (coincidem) ou other."""
     s = limpa(text); a, b = limpa(w["A"]), limpa(w["B"])
-    if w["fam"] in ("number", "degrees") and re.fullmatch(r"\d+\.0+", s): s = s.split(".")[0]     # 77323.0 = 77323
+    if w["fam"] in ("number", "degrees") and re.fullmatch(r"\d+\.0+", s): s = s.split(".")[0]
     tem = lambda x: re.search(r"(?<![\w.,:])" + re.escape(x) + r"(?![\w:]|[.,]\w)", re.sub(r"[\"“”`*]", "", text.lower())) is not None
     if a == b: return "same" if s == a else "other"
     if s == a: return "A"
@@ -181,7 +177,7 @@ def separa(raw, model, think, force=False):
         if "<channel|>" in raw: raw = raw.rsplit("<channel|>", 1)[1]
         elif force or "<|channel>" in raw: return ""
         return re.sub(r"<turn\|>.*|<eos>.*", "", raw, flags=re.S).strip()
-    if think and "Qwen" in model and "</think>" not in raw: return ""   # não terminou de raciocinar
+    if think and "Qwen" in model and "</think>" not in raw: return ""
     return visible(raw)
 
 
@@ -200,7 +196,7 @@ def main():
     sp = llm.get_default_sampling_params(); sp.temperature = 1.0; sp.max_tokens = a.max_tokens
     sp.skip_special_tokens = not ("gpt-oss" in a.model or "gemma-4" in a.model)
     kw = {} if a.think == "na" else {"chat_template_kwargs": {"enable_thinking": a.think in ("on", "force")}}
-    if a.think == "force":                                 # Gemma 4: abre o canal de raciocínio, então ele sempre raciocina
+    if a.think == "force":
         assert "gemma-4" in a.model
         kw["chat_template"] = llm.get_tokenizer().chat_template.rstrip() + "{{- '<|channel>thought\\n' -}}"
     t0 = time.time(); f = out.open("a")

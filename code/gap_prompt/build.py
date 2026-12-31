@@ -50,7 +50,7 @@ class Prompt:
     system: str
     user: str
     L_P: int
-    addenda: tuple[str, ...]  # which calibration addenda were appended
+    addenda: tuple[str, ...]
 
     def messages(self) -> list[dict[str, str]]:
         """Convenience: list-of-dicts shape used by most chat APIs."""
@@ -101,10 +101,7 @@ def build(
     if profile is None:
         profile = profile_for(model) if model else None
 
-    # ---- Steps 2--5 of Algorithm 1: raise L_P toward L_T --------------
     if L_T == 0:
-        # Regular: even bare continuation usually suffices; we still
-        # provide a one-line description if the user supplied one.
         user_body = _level_zero(prefix)
         if task.prose_rule:
             user_body = _level_one(task, prefix)
@@ -112,12 +109,11 @@ def build(
         user_body = _level_one(task, prefix)
     elif L_T == 2:
         user_body = _level_two(task, prefix)
-    else:  # L_T == 3
+    else:
         user_body = _level_three(task, prefix)
 
-    L_P_target = L_T  # matched gap
+    L_P_target = L_T
 
-    # ---- Steps 6--8: model-specific addenda ---------------------------
     addenda = []
     body = user_body
 
@@ -142,8 +138,6 @@ def build(
         addenda=tuple(addenda),
     )
 
-
-# ─── L_P-level builders ───────────────────────────────────────────────
 
 def _level_zero(prefix: str) -> str:
     return f"Continue the sequence:\n\n{prefix}"
@@ -181,8 +175,6 @@ def _level_three(task: TaskSpec, prefix: str) -> str:
         f"suffix.\n\nInput: {prefix}\nOutput:"
     )
 
-
-# ─── Calibration addenda (constants, kept short on purpose) ───────────
 
 _EPISTEMIC_LICENSE = (
     "If no continuation is derivable from the input, respond REFUSE."

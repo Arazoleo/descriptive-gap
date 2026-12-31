@@ -23,12 +23,11 @@ for a, L, t in ((ax[0], P, "Ambiguous requests"), (ax[1], Z, "One reading")):
     for n, c, m, fn in L:
         if not fn: continue
         for y, k in zip(Y, K):
-            if m == "D" and k == "qwen3-8b-think": continue      # quase todos os raciocínios vazios
+            if m == "D" and k == "qwen3-8b-think": continue
             v = fn(k); w = v if isinstance(v, list) else [v] * 3
             a.plot([100 * w[1], 100 * w[2]], [y, y], color=c, lw=1, zorder=2); a.plot(100 * w[0], y, marker=m, ms=9 if m == "|" else 5.5 if m != "D" else 4.5, mew=1.6 if m == "|" else .7 if m != "D" else 1, mec=c if m in "|D" else "white", mfc="white" if m == "D" else c, color=c, ls="", label=n if k == K[0] else None, zorder=3)
 ax[0].set_yticks(list(Y), [T[k]["nome"] for k in K]); h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, frameon=False, ncol=4, loc="lower center", bbox_to_anchor=(.5, -.09), handletextpad=.3, columnspacing=1.4)
 fig.savefig(R / "figures/fig_reopen.pdf", bbox_inches="tight"); fig.savefig(sys.argv[1], dpi=140, bbox_inches="tight")
-# ---- figura do AmbigQA: saber x não saber ----
 C = json.load((R / "reabre/conhece_final.json").open()); fig, ax = plt.subplots(1, 2, figsize=(7.1, 2.9), sharey=True, sharex=True, gridspec_kw=dict(wspace=.1))
 for a, s, t in ((ax[0], "sabe", "The model knows the answer"), (ax[1], "nao", "The model does not know the answer")):
     a.spines[["top", "right", "left"]].set_visible(False); a.grid(axis="x", color=GRID, lw=.6); a.set_axisbelow(True); a.tick_params(length=0); a.set_title(t, fontsize=9, loc="left", fontweight="bold"); a.set_xlim(0, 62); a.set_xticks([0, 20, 40, 60]); a.set_xlabel("Warnings with permission from the start (%)")
@@ -37,7 +36,6 @@ for a, s, t in ((ax[0], "sabe", "The model knows the answer"), (ax[1], "nao", "T
         a.plot(d, y, "s", ms=5.5, mfc="#eb6834", mec="white", mew=.7, zorder=3, label="Unambiguous rewriting" if k == K[0] else None); a.plot(o, y, "o", ms=6, mfc="#2a78d6", mec="white", mew=.7, zorder=3, label="Ambiguous question" if k == K[0] else None)
 ax[0].set_yticks(list(Y), [T[k]["nome"] for k in K]); h, l = ax[0].get_legend_handles_labels(); fig.legend(h, l, frameon=False, ncol=2, loc="lower center", bbox_to_anchor=(.5, -.1), handletextpad=.3)
 fig.savefig(R / "figures/fig_known.pdf", bbox_inches="tight"); fig.savefig(sys.argv[1].replace(".png", "_k.png"), dpi=140, bbox_inches="tight")
-# ---- por tarefa ----
 from collections import defaultdict
 import statistics as st
 Z = defaultdict(list); X = {}
@@ -52,7 +50,6 @@ for y, (f_, nome) in zip(range(6, 0, -1), F):
         a.plot(v, [y + dy] * len(v), m, ms=5, mfc=c, mec="white", mew=.6, alpha=.85, zorder=3, clip_on=False, label=lab if y == 6 else None); a.plot([st.median(v)] * 2, [y + dy - .13, y + dy + .13], color=INK, lw=1.6, zorder=4, label="Median" if y == 6 and s == "c" else None)
 a.set_yticks(range(6, 0, -1), [n for _, n in F]); a.set_xlim(-1, 101); a.set_xlabel("Ambiguous requests with a warning (%)"); h, l = a.get_legend_handles_labels(); fig.legend(h, l, frameon=False, ncol=3, loc="lower center", bbox_to_anchor=(.5, -.1), handletextpad=.3)
 fig.savefig(R / "figures/fig_tasks.pdf", bbox_inches="tight"); fig.savefig(sys.argv[1].replace(".png", "_t.png"), dpi=140, bbox_inches="tight"); print("--- tarefas", {k: tuple(round(x, 1) for x in v) for k, v in X.items()})
-# ---- esquema das intervenções ----
 from matplotlib.patches import FancyBboxPatch as Box
 fig, a = plt.subplots(figsize=(7.1, 3.0)); a.axis("off"); a.set_xlim(0, 100); a.set_ylim(0, 41)
 def cx(x, w, y, t, fc, ec, col=INK, h=5.4, ls="-"): a.add_patch(Box((x, y), w, h, boxstyle="round,pad=0,rounding_size=.8", fc=fc, ec=ec, lw=.8, ls=ls)); a.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=7, color=col)

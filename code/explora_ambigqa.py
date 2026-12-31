@@ -6,7 +6,7 @@ from pathlib import Path
 J = {}; D = Path(sys.argv[1]); m = lambda v: 100 * sum(v) / len(v) if v else float("nan")
 for p in sorted(D.glob("qa_origem_*")):
     O = [json.loads(l) for l in p.open()]; T = [json.loads(l) for l in (D / p.name.replace("origem", "troca")).open()]; x = {(r["origem"], r["cond"], r["id"]): r for r in O}
-    for r in O + T: r["aviso"] = bool(r["response"]) and _av(r["response"])[1]     # regra corrigida: listar duas respostas não é aviso
+    for r in O + T: r["aviso"] = bool(r["response"]) and _av(r["response"])[1]
     sabe = {i for (o, c, i), r in x.items() if o == "only" and c == "stated" and r["certo"] and not r["aviso"]}
     print(p.stem[10:], "sabe", len(sabe), end=" | ")
     J[p.stem[10:]] = {}

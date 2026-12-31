@@ -15,7 +15,6 @@ OLLAMA_MODELS = {
     "deepseek-v3-2":  "deepseek-v3.2:cloud",
     "qwen3-next-80b": "qwen3-next:80b-cloud",
     "gemma4":         "gemma4:31b-cloud",
-    # Locais
     "deepseek-r1-7b":  "deepseek-r1:7b",
     "gemma3-12b":     "gemma3:12b",
     "llama3-2-3b":    "llama3.2:3b",

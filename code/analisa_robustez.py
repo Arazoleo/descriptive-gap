@@ -23,7 +23,7 @@ print("raciocinou (%)\n", (R.assign(t=R.thought.astype(float)).groupby("model").
 A = R[R.wording != "none"]
 
 
-def celulas(d, col):  # J com o mesmo peso para cada família/tarefa
+def celulas(d, col):
     g = d.groupby(["fam", "K0"])[col].mean().unstack("K0"); return (g[False] - g[True]).mean()
 
 
@@ -35,7 +35,7 @@ def matriz(d, col):
 
 def bootJ(d, col, d2=None, n=2000, cru=False):
     """J (ou a diferença J(d2) - J(d)) com IC 95%, reamostrando itens dentro da família; os mesmos itens nos dois modelos."""
-    ok = d.groupby("fam").K0.nunique(); ok = ok[ok == 2].index      # J pede K>0 e K=0 na mesma família (na parte S: U, W e D)
+    ok = d.groupby("fam").K0.nunique(); ok = ok[ok == 2].index
     d = d[d.fam.isin(ok)]; d2 = d2 if d2 is None else d2[d2.fam.isin(ok)]
     M = [matriz(x, col) for x in ([d] if d2 is None else [d2, d])]; idx = M[0][2]; assert all(m[2].equals(idx) for m in M)
     fam = np.array([g.split("|")[0] for g in idx]); tot = np.zeros((len(M), n + 1)); fs = np.unique(fam)
@@ -62,7 +62,7 @@ for col in ("notice_any", "notice"):
     for part in "SC":
         ok = 0; tot = 0
         for m in b:
-            tk_ = m + ("-force" if m in GM else "-think")         # R4: no Gemma, o modo que sempre raciocina
+            tk_ = m + ("-force" if m in GM else "-think")
             if tk_ not in set(A.model): continue
             d = A[A.part == part]; e, lo, hi = bootJ(d[d.model == m], col, d[d.model == tk_]); ok += lo > 0; tot += 1; T.append(dict(col=col, part=part, model=m, dJ=e, lo=lo, hi=hi))
             print(f"R4 {part} {m:12s} dJ={e:+.3f} [{lo:+.3f}; {hi:+.3f}]")
@@ -72,7 +72,7 @@ for nome, F, suf in (("Qwen3", QW, "-think"), ("Gemma 4", GM, "-force")):
     k = list(F)
     for part in "SC":
         d = A[A.part == part]; D_ = {m: d[d.model == m] for m in [*k, *(x + suf for x in k)]}; V = {}
-        for m, x in D_.items():                                    # mesma semente: os mesmos itens sorteados em todos os modelos
+        for m, x in D_.items():
             rng = np.random.default_rng(7); V[m] = bootJ(x, "notice_any", cru=True)
         rac = np.mean([V[m + suf] - V[m] for m in k], axis=0); tam = V[k[-1]] - V[k[0]]; dif = rac - tam
         print(f"{nome} {part}: raciocínio {rac[0]:+.3f}  tamanho {tam[0]:+.3f}  diferença {dif[0]:+.3f} [{np.percentile(dif[1:],2.5):+.3f}; {np.percentile(dif[1:],97.5):+.3f}]")
@@ -92,7 +92,6 @@ o = C[(C.wording == "none") & (C.cond == "open")]
 print("leitura escolhida em `open` (% A; % B)\n", (o.assign(A=o.reading == "A", B=o.reading == "B").pivot_table(index="model", columns="fam", values=["A", "B"]) * 100).round(0).to_string())
 print("avisos em `open` por tarefa (%)\n", (A[(A.part == "C") & (A.cond == "open")].pivot_table(index="model", columns="fam", values="notice_any") * 100).round(0))
 
-# R2: escala, dados do estudo principal
 E = pd.concat([le(f) for f in sorted((src.parent / "enxuto").glob("espec_*.jsonl"))])
 E = E[E.model_key.isin(BASE) & E.cond.isin(["rule", "amb_bare"])].rename(columns={"model_key": "model"}).reset_index(drop=True)
 E["r"] = (E.cond == "rule").astype(int); E["err"] = np.where(E.r == 1, E.y != "correct", E.y != "ambiguous").astype(int); E["g"] = E.fam + E.i.astype(str)

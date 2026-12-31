@@ -13,7 +13,7 @@ def base(ax, eixo="y"):
     ax.spines[["top", "right"]].set_visible(False); ax.grid(axis=eixo, color=GRID, lw=.6); ax.set_axisbelow(True); ax.tick_params(length=0)
 
 import csv
-def J(part):  # J com pesos iguais por família, da análise final
+def J(part):
     r = list(csv.DictReader(open(R / f"robustez/analise/J_{part}_notice_any.csv"))); return {x["model"]: float(x["todas"]) for x in r}
 JS, JC = J("S"), J("C")
 F = [("Qwen3", "-think", ["qwen3-0.6b", "qwen3-1.7b", "qwen3-4b", "qwen3-8b", "qwen3-14b", "qwen3-32b"], ["0.6B", "1.7B", "4B", "8B", "14B", "32B"]),

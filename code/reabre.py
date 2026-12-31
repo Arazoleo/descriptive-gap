@@ -7,7 +7,6 @@ FRASE = {"d1": "Wait. Before I answer: did I have to choose between readings of 
          "d2": "Let me check one more thing: does the request allow more than one reasonable reading, with different answers?",
          "c1": "Wait. Before I answer: did I compute the result correctly?", "c2": "Let me check one more thing: is the result in the requested format?"}
 
-# ---- AmbigQA ----
 def onde(a, t): return [m.start() + len(a) for m in re.finditer(r"(?<!\w)" + re.escape(a.lower()) + r"(?!\w)", t)]
 def primeiras(L, t):
     """Fim da primeira ocorrência de cada leitura escrita em t, em ordem."""
@@ -43,7 +42,6 @@ def main():
         diz(f"cot {len(W)}")
     if a.parte != "cot":
         Q = itens_qa(a.res)[::a.passo]; kw = {} if "gpt-oss" in a.model else {"enable_thinking": True}; S = []
-        # raciocínio de origem; no Gemma o canal já vem aberto, como no modo -force
         ini = lambda s, u: monta(tok, a.model, INSTR[s], u, "", True) if "gemma-4" in a.model else tok.apply_chat_template([{"role": "system", "content": INSTR[s]}, {"role": "user", "content": u}], tokenize=False, add_generation_prompt=True, **kw)
         W = [(o, q) for o in ("only", "permit") for q in Q]
         with (O / f"qa_origem_{a.key}.jsonl").open("w") as g:
